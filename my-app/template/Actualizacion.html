@@ -1,0 +1,21 @@
+<!<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Editar Artículo</title>
+</head>
+<body>
+    <!--llama a la variable articulos junto con codigo articulo-->
+    <h1>Editar Artículo {{ articulo.CodigoArticulo }}</h1>
+
+    <form method="POST">
+        <label>Comprador:</label>
+        <!--articulo.Comprador llama esta funcion para poder imprimir-->
+        <!--value="{{ articulo.Comprador }}" este etiqueta escrirbe en el texbox el articulo-->
+        <input type="text" name="Comprador"  value="{{articulo.Comprador}}">
+        <button type="submit">Guardar</button>
+    </form>
+
+    <a href="{{ url_for('conexion_articulos.obtener_articulos') }}">Volver a la lista</a>
+</body>
+</html>

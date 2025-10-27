@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 8px; }
+        th { background: #eee; }
+    </style>
+</head>
+<body>
+    <h1>Departamento</h1>
+
+      {% for message in get_flashed_messages() %}
+        <div class="mensaje">
+            {{ message }}
+        </div>
+    {% endfor %}
+    <form action="/departamento" method="POST">
+        
+        <!--funcion para hacer un conbox funcional-->
+        <label for="depto">Departamentos</label>
+        <select name= 'departamentos'id="depto">
+            <option value="">seleccionar un departamento</option>
+            {% for d in todos_departamentos %}
+                <option value="{{ d.CodigoDepto }}" {% if departamento == d.CodigoDepto %}selected{% endif %}>{{ d.CodigoDepto }}</option>
+            {% endfor %}
+        </select>
+        <input type="submit">
+       
+
+    </form>
+    <table>
+        <thead>
+            <tr>
+            <th>Codigo departamento</th>
+            <th>Descripcion</th>
+            <th>Localizacion</th>
+            <th>Extencion</th>
+            <th>Codigo de Empleado</th>
+            <th>Proveedor</th>
+            <th>Persobas</th>
+            <th>Sueldo</th>
+        </tr>
+        </thead>
+        <tbody>
+            {% for d in codigo_departamentos %}
+            <tr>
+                <td>{{ d.CodigoDepto }}</td>
+                <td>{{ d.Descripcion }}</td>
+                <td>{{ d.Localizacion }}</td>
+                <td>{{ d.Extencion }}</td>
+                <td>{{ d.CodigoEmpleado }}</td>
+                <td>{{ d.Proveedor }}</td>
+                <td>{{ d.Personas }}</td>
+                <td>{{ d.SueldoGlobal }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>    
+    </table>
+    <a href="{{ url_for('Conexion_departamento.agregar_departamento') }}">Agregar Departamento</a>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <header>
+        
+        <title>mi sitio -{% block title %} {% endblock %}</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </header>
+    
+    <body>
+      <nav>
+        <ul>
+          <li><a href="{{ url_for('Conexion_departamento.obtener_departamentos') }}">Departamento</a></li>
+          <li><a href="{{ url_for('conexion_articulos.obtener_articulos') }}">Articulos</a></li>
+          
+          
+            
+        </ul>
+      </nav>
+      {% block content %} 
+
+      {% endblock %}
+    </body>
+</html>
+ 

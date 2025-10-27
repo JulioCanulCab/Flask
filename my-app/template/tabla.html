@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Lista de Artículos</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 8px; }
+        th { background: #eee; }
+    </style>
+</head>
+<body>
+    <h1>Listado de Artículos</h1>
+
+         <form action="/articulos" method="POST">
+         <input type="text" name="codigo" value="{{ codigo }}" placeholder="Buscar por código">
+        <button type="submit">Buscar</button>
+
+    </form>
+       
+  
+    <table>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Tipo Almacén</th>
+                <th>Proveedor</th>
+                <th>Tipo Inspección</th>
+                <th>Familia</th>
+                <th>Unidad</th>
+                <th>Comprador</th>
+                <th>Editar</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in articulos %}
+            <tr>
+                <td>{{ a.CodigoArticulo }}</td>
+                <td>{{ a.CodigoTipoAlmacen }}</td>
+                <td>{{ a.CodigoProveedor }}</td>
+                <td>{{ a.CodigoTipoInspeccion }}</td>
+                <td>{{ a.CodigoFamilia }}</td>
+                <td>{{ a.CodigoUnidad }}</td>
+                <td>{{ a.Comprador}}</td>
+                <td>
+                     <form action="{{ url_for('conexion_articulos.editar_articulo', codigo=a.CodigoArticulo) }}" method="get">
+                           <button type="submit">Editar</button>
+                      </form>
+                </td>
+
+
+   
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
